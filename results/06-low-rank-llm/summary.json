@@ -1,0 +1,77 @@
+{
+  "dataset": "WikiText-2 raw test",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 2026,
+  "matrix": "model.layers.0.self_attn.q_proj",
+  "matrix_shape": [
+    896,
+    896
+  ],
+  "n_input_tokens": 1024,
+  "context_tokens": 128,
+  "threads": 3,
+  "rows": [
+    {
+      "method": "original",
+      "rank": null,
+      "relative_weight_frobenius_error": 0.0,
+      "total_model_parameters": 494032768,
+      "total_model_parameter_ratio": 1.0,
+      "nll": 3.4099366495928427,
+      "perplexity": 30.263327004583612,
+      "scored_tokens": 1016,
+      "elapsed_seconds": 14.643844365000405,
+      "tokens_per_second": 69.38068820427347
+    },
+    {
+      "method": "svd",
+      "rank": 64,
+      "relative_weight_frobenius_error": 0.29128411412239075,
+      "total_model_parameters": 493344640,
+      "total_model_parameter_ratio": 0.998607120732526,
+      "nll": 3.4102771488700325,
+      "perplexity": 30.27363340011457,
+      "scored_tokens": 1016,
+      "elapsed_seconds": 13.562975459000882,
+      "tokens_per_second": 74.90981629150893
+    },
+    {
+      "method": "svd",
+      "rank": 128,
+      "relative_weight_frobenius_error": 0.1846482902765274,
+      "total_model_parameters": 493459328,
+      "total_model_parameter_ratio": 0.998839267277105,
+      "nll": 3.409222880686362,
+      "perplexity": 30.241733689996103,
+      "scored_tokens": 1016,
+      "elapsed_seconds": 14.113433397000335,
+      "tokens_per_second": 71.98815280596006
+    },
+    {
+      "method": "random_subspace",
+      "rank": 128,
+      "relative_weight_frobenius_error": 0.9309954643249512,
+      "total_model_parameters": 493459328,
+      "total_model_parameter_ratio": 0.998839267277105,
+      "nll": 3.5468058548574373,
+      "perplexity": 34.70229610225375,
+      "scored_tokens": 1016,
+      "elapsed_seconds": 12.504447139999684,
+      "tokens_per_second": 81.25109320107259
+    },
+    {
+      "method": "svd",
+      "rank": 256,
+      "relative_weight_frobenius_error": 0.0926075279712677,
+      "total_model_parameters": 493688704,
+      "total_model_parameter_ratio": 0.999303560366263,
+      "nll": 3.4101354043314775,
+      "perplexity": 30.269342582025086,
+      "scored_tokens": 1016,
+      "elapsed_seconds": 12.32901107699945,
+      "tokens_per_second": 82.40725826708132
+    }
+  ],
+  "notes": "Single matrix replaced; dense float32 factors. Timing is one CPU run per condition; no speedup claimed."
+}
