@@ -1,0 +1,478 @@
+{
+  "dataset": "WikiText-2 raw test",
+  "dataset_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "float32",
+  "layers": [
+    0,
+    12
+  ],
+  "matrix": "self_attn.q_proj",
+  "ranks": [
+    64,
+    128,
+    256
+  ],
+  "random_seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "input_tokens": 2048,
+  "token_ids_sha256_le_int64": "0f1b40903f5e860585af660e0122bd004515018fca9f0e5aa34da0d7ed72772a",
+  "context": 128,
+  "window": 512,
+  "threads": 3,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.24.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "notes": "Consecutive test prefix; independent context blocks; no transitions across blocks. One projection replaced at a time, no fine-tuning. Random seeds vary only the projection subspace.",
+  "rows": [
+    {
+      "method": "original",
+      "layer": null,
+      "rank": null,
+      "seed": null,
+      "relative_frobenius_error": 0.0,
+      "total_parameters": 494032768,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.4733311961016318,
+      "perplexity": 32.24397474264875,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.2103473933662956
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.60952590581939
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.6328501663808748
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.440601318839967
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 0,
+      "rank": 64,
+      "seed": null,
+      "relative_frobenius_error": 0.29128411412239075,
+      "total_parameters": 493344640,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.474395136194905,
+      "perplexity": 32.27829865620004,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.215104230745571
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.605450066994494
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.6358720674289495
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.441154179610605
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 0,
+      "rank": 128,
+      "seed": null,
+      "relative_frobenius_error": 0.1846482902765274,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.473440876157265,
+      "perplexity": 32.24751145754236,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.2119370107575667
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.6065087506151574
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.636423005832462
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4388947374238743
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 0,
+      "rank": 256,
+      "seed": null,
+      "relative_frobenius_error": 0.0926075279712677,
+      "total_parameters": 493688704,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.473570741067721,
+      "perplexity": 32.25169954966744,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.210153835026298
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.610116973636657
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.633202740526575
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4408094150813544
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 0,
+      "rank": 128,
+      "seed": 2026,
+      "relative_frobenius_error": 0.9309954643249512,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.593656840286856,
+      "perplexity": 36.36682072040933,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.3579040887787586
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.735707620936116
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.7668187299112637
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.5141969215212843
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 0,
+      "rank": 128,
+      "seed": 2027,
+      "relative_frobenius_error": 0.9240554571151733,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.579295256006436,
+      "perplexity": 35.84826809108042,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.340737049973856
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.7515815074049583
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.749213992141363
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4756484745055674
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 0,
+      "rank": 128,
+      "seed": 2028,
+      "relative_frobenius_error": 0.9236838221549988,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.596976903479869,
+      "perplexity": 36.487761517782644,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.3386891282449556
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.8056513268177903
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.768357765017532
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4752093938391977
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 12,
+      "rank": 64,
+      "seed": null,
+      "relative_frobenius_error": 0.7308133244514465,
+      "total_parameters": 493344640,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.4780038848636656,
+      "perplexity": 32.39499335778641,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.218856691375492
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.611089511180487
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.6399464044045278
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.442122932494156
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 12,
+      "rank": 128,
+      "seed": null,
+      "relative_frobenius_error": 0.5770081281661987,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.475619864276075,
+      "perplexity": 32.31785501292271,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.214970626230315
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.61187251534049
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.635790727269931
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.439845588263564
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "layer": 12,
+      "rank": 256,
+      "seed": null,
+      "relative_frobenius_error": 0.3698968291282654,
+      "total_parameters": 493688704,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.4733662342462015,
+      "perplexity": 32.24510453149003,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.211111954816683
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.609625688688023
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.6324912844680424
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.440236009012057
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 12,
+      "rank": 128,
+      "seed": 2026,
+      "relative_frobenius_error": 0.925251841545105,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.496587302741103,
+      "perplexity": 33.00263156698342,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.2324161679725947
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.632850466750738
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.652932474932333
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4681501013087477
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 12,
+      "rank": 128,
+      "seed": 2027,
+      "relative_frobenius_error": 0.9252809286117554,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.491473791167492,
+      "perplexity": 32.834302970407265,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.2238883071058377
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.6221976693220963
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.6554294496070683
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4643797386349657
+        }
+      ]
+    },
+    {
+      "method": "random_subspace",
+      "layer": 12,
+      "rank": 128,
+      "seed": 2028,
+      "relative_frobenius_error": 0.926149308681488,
+      "total_parameters": 493459328,
+      "baseline_parameters": 494032768,
+      "scored_tokens": 2032,
+      "nll": 3.49104270033949,
+      "perplexity": 32.82015145406649,
+      "windows": [
+        {
+          "start_token": 0,
+          "scored_tokens": 508,
+          "nll": 3.2276116919329785
+        },
+        {
+          "start_token": 512,
+          "scored_tokens": 508,
+          "nll": 3.6262024406373032
+        },
+        {
+          "start_token": 1024,
+          "scored_tokens": 508,
+          "nll": 3.646296643835353
+        },
+        {
+          "start_token": 1536,
+          "scored_tokens": 508,
+          "nll": 3.4640600249523255
+        }
+      ]
+    }
+  ]
+}
